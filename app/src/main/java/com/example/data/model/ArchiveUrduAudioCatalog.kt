@@ -1,0 +1,143 @@
+package com.example.data.model
+
+/**
+ * Verified 114-Surah Urdu-only Quran translation audio streams (Maulana Fateh Muhammad Jalandhari).
+ * Source archive: The Choice (thechoice.one / thechosenone.info) mirrored on Internet Archive.
+ * Note: Users can override any Surah with a legally obtained local MP3 or custom HTTPS URL.
+ */
+data class VerifiedSurahStream(
+    val surahNumber: Int,
+    val encodedFileName: String,
+    val durationMs: Long,
+    val sizeBytes: Long
+)
+
+object ArchiveUrduAudioCatalog {
+    const val ARCHIVE_ITEM_ID = "Quran-e-Kareem-With-Urdu-ONLY-Translation-Fateh-Muhammad-Jalandhari-------Audio-MP3-CD"
+    const val BASE_DOWNLOAD_URL = "https://archive.org/download/" + ARCHIVE_ITEM_ID + "/"
+    const val ARCHIVE_DETAILS_URL = "https://archive.org/details/" + ARCHIVE_ITEM_ID
+
+    val streams: Map<Int, VerifiedSurahStream> = mapOf(
+        1 to VerifiedSurahStream(1, "001%20-%20Al-Fatihah%20%28%20The%20Opening%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9.mp3", 30140L, 332017L),
+        2 to VerifiedSurahStream(2, "002%20-%20Al-Baqarah%20%28%20The%20Cow%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9.mp3", 5133390L, 41158051L),
+        3 to VerifiedSurahStream(3, "003%20-%20Al-Imran%20%28%20The%20Family%20of%20Imran%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A2%D9%84%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86.mp3", 2758780L, 22161203L),
+        4 to VerifiedSurahStream(4, "004%20-%20An-Nisa%20%28%20The%20Women%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1.mp3", 3225430L, 25894389L),
+        5 to VerifiedSurahStream(5, "005%20-%20Al-Maidah%20%28%20The%20Table%20spread%20with%20Food%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D8%AF%D8%A9.mp3", 2358930L, 18962367L),
+        6 to VerifiedSurahStream(6, "006%20-%20Al-An%27am%20%28%20The%20Cattle%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D8%B9%D8%A7%D9%85.mp3", 2565210L, 20612644L),
+        7 to VerifiedSurahStream(7, "007%20-%20Al-A%27raf%20%28The%20Heights%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B1%D8%A7%D9%81.mp3", 2938840L, 23601680L),
+        8 to VerifiedSurahStream(8, "008%20-%20Al-Anfal%20%28%20The%20Spoils%20of%20War%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84.mp3", 1156400L, 9342180L),
+        9 to VerifiedSurahStream(9, "009%20-%20At-Taubah%20%28%20The%20Repentance%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%A8%D8%A9.mp3", 2004680L, 16128368L),
+        10 to VerifiedSurahStream(10, "010%20-%20Yunus%20%28%20Jonah%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D9%88%D9%86%D8%B3.mp3", 1497460L, 12070582L),
+        11 to VerifiedSurahStream(11, "011%20-%20Hud%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%87%D9%88%D8%AF.mp3", 1618640L, 13040012L),
+        12 to VerifiedSurahStream(12, "012%20-%20Yusuf%20%28Joseph%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D9%88%D8%B3%D9%81.mp3", 1486540L, 11983228L),
+        13 to VerifiedSurahStream(13, "013%20-%20Ar-Ra%27d%20%28%20The%20Thunder%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%B9%D8%AF.mp3", 728730L, 5920748L),
+        14 to VerifiedSurahStream(14, "014%20-%20Ibrahim%20%28%20Abraham%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85.mp3", 693070L, 5635487L),
+        15 to VerifiedSurahStream(15, "015%20-%20Al-Hijr%20%28%20The%20Rocky%20Tract%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B1.mp3", 579540L, 4727274L),
+        16 to VerifiedSurahStream(16, "016%20-%20An-Nahl%20%28%20The%20Bees%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%AD%D9%84.mp3", 1469250L, 11844896L),
+        17 to VerifiedSurahStream(17, "017%20-%20Al-Isra%20%28%20The%20Night%20Journey%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A1.mp3", 1100790L, 8897261L),
+        18 to VerifiedSurahStream(18, "018%20-%20Al-Kahf%20%28%20The%20Cave%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3", 1241930L, 10026355L),
+        19 to VerifiedSurahStream(19, "019%20-%20Maryam%20%28%20Mary%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85.mp3", 688860L, 5601827L),
+        20 to VerifiedSurahStream(20, "020%20-%20Taha%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B7%D9%87.mp3", 1038020L, 8395023L),
+        21 to VerifiedSurahStream(21, "021%20-%20Al-Anbiya%20%28%20The%20Prophets%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D9%8A%D8%A7%D8%A1.mp3", 1068610L, 8639794L),
+        22 to VerifiedSurahStream(22, "022%20-%20Al-Hajj%20%28%20The%20Pilgrimage%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC.mp3", 1058600L, 8559746L),
+        23 to VerifiedSurahStream(23, "023%20-%20Al-Mu%27minoon%20%28%20The%20Believers%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86%D9%88%D9%86.mp3", 926110L, 7499818L),
+        24 to VerifiedSurahStream(24, "024%20-%20An-Noor%20%28%20The%20Light%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D9%88%D8%B1.mp3", 1088040L, 8795258L),
+        25 to VerifiedSurahStream(25, "025%20-%20Al-Furqan%20%28The%20Criterion%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%B1%D9%82%D8%A7%D9%86.mp3", 757800L, 6153352L),
+        26 to VerifiedSurahStream(26, "026%20-%20Ash-Shuara%20%28%20The%20Poets%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D8%A1.mp3", 1042010L, 8427046L),
+        27 to VerifiedSurahStream(27, "027%20-%20An-Naml%20%28The%20Ants%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%84.mp3", 979790L, 7929243L),
+        28 to VerifiedSurahStream(28, "028%20-%20Al-Qasas%20%28%20The%20Stories%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B5.mp3", 1113070L, 8995467L),
+        29 to VerifiedSurahStream(29, "029%20-%20Al-Ankaboot%20%28%20The%20Spider%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%86%D9%83%D8%A8%D9%88%D8%AA.mp3", 794480L, 6446762L),
+        30 to VerifiedSurahStream(30, "030%20-%20Ar-Room%20%28%20The%20Romans%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%88%D9%85.mp3", 632810L, 5153373L),
+        31 to VerifiedSurahStream(31, "031%20-%20Luqman%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%84%D9%82%D9%85%D8%A7%D9%86.mp3", 409380L, 3365939L),
+        32 to VerifiedSurahStream(32, "032%20-%20As-Sajdah%20%28%20The%20Prostration%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AC%D8%AF%D8%A9.mp3", 304110L, 2523799L),
+        33 to VerifiedSurahStream(33, "033%20-%20Al-Ahzab%20%28%20The%20Combined%20Forces%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AD%D8%B2%D8%A7%D8%A8.mp3", 1066670L, 8624339L),
+        34 to VerifiedSurahStream(34, "034%20-%20Saba%20%28%20Sheba%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B3%D8%A8%D8%A3.mp3", 685180L, 5572357L),
+        35 to VerifiedSurahStream(35, "035%20-%20Fatir%20%28%20The%20Orignator%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%81%D8%A7%D8%B7%D8%B1.mp3", 547360L, 4469801L),
+        36 to VerifiedSurahStream(36, "036%20-%20Ya-seen%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D8%B3.mp3", 551590L, 4503620L),
+        37 to VerifiedSurahStream(37, "037%20-%20As-Saaffat%20%28%20Those%20Ranges%20in%20Ranks%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B5%D8%A7%D9%81%D8%A7%D8%AA.mp3", 670630L, 5456008L),
+        38 to VerifiedSurahStream(38, "038%20-%20Sad%20%28%20The%20Letter%20Sad%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B5.mp3", 551800L, 4505319L),
+        39 to VerifiedSurahStream(39, "039%20-%20Az-Zumar%20%28%20The%20Groups%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B2%D9%85%D8%B1.mp3", 853670L, 6920298L),
+        40 to VerifiedSurahStream(40, "040%20-%20Ghafir%20%28%20The%20Forgiver%20God%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%BA%D8%A7%D9%81%D8%B1.mp3", 1030310L, 8333424L),
+        41 to VerifiedSurahStream(41, "041%20-%20Fussilat%20%28%20Explained%20in%20Detail%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%81%D8%B5%D9%84%D8%AA.mp3", 659530L, 5367177L),
+        42 to VerifiedSurahStream(42, "042%20-%20Ash-Shura%20%28Consultation%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D9%88%D8%B1%D9%89.mp3", 659920L, 5370302L),
+        43 to VerifiedSurahStream(43, "043%20-%20Az-Zukhruf%20%28%20The%20Gold%20Adornment%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B2%D8%AE%D8%B1%D9%81.mp3", 644220L, 5244721L),
+        44 to VerifiedSurahStream(44, "044%20-%20Ad-Dukhan%20%28%20The%20Smoke%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AF%D8%AE%D8%A7%D9%86.mp3", 257240L, 2148878L),
+        45 to VerifiedSurahStream(45, "045%20-%20Al-Jathiya%20%28%20Crouching%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D8%A7%D8%AB%D9%8A%D8%A9.mp3", 343190L, 2836424L),
+        46 to VerifiedSurahStream(46, "046%20-%20Al-Ahqaf%20%28%20The%20Curved%20Sand-hills%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AD%D9%82%D8%A7%D9%81.mp3", 469880L, 3849995L),
+        47 to VerifiedSurahStream(47, "047%20-%20Muhammad%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%AD%D9%85%D8%AF.mp3", 440910L, 3618179L),
+        48 to VerifiedSurahStream(48, "048%20-%20Al-Fath%20%28%20The%20Victory%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AA%D8%AD.mp3", 431380L, 3541934L),
+        49 to VerifiedSurahStream(49, "049%20-%20Al-Hujurat%20%28%20The%20Dwellings%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B1%D8%A7%D8%AA.mp3", 256410L, 2142202L),
+        50 to VerifiedSurahStream(50, "050%20-%20Qaf%20%28%20The%20Letter%20Qaf%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%82.mp3", 321370L, 2661910L),
+        51 to VerifiedSurahStream(51, "051%20-%20Adh-Dhariyat%20%28%20The%20Wind%20that%20Scatter%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA.mp3", 290860L, 2417868L),
+        52 to VerifiedSurahStream(52, "052%20-%20At-Tur%20%28%20The%20Mount%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D9%88%D8%B1.mp3", 235590L, 1975625L),
+        53 to VerifiedSurahStream(53, "053%20-%20An-Najm%20%28%20The%20Star%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%AC%D9%85.mp3", 267410L, 2230163L),
+        54 to VerifiedSurahStream(54, "054%20-%20Al-Qamar%20%28%20The%20Moon%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%85%D8%B1.mp3", 270280L, 2253152L),
+        55 to VerifiedSurahStream(55, "055%20-%20Ar-Rahman%20%28%20The%20Most%20Graciouse%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86.mp3", 309650L, 2568109L),
+        56 to VerifiedSurahStream(56, "056%20-%20Al-Waqi%27ah%20%28%20The%20Event%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9%D8%A9.mp3", 279320L, 2325469L),
+        57 to VerifiedSurahStream(57, "057%20-%20Al-Hadid%20%28%20The%20Iron%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF.mp3", 453160L, 3716220L),
+        58 to VerifiedSurahStream(58, "058%20-%20Al-Mujadilah%20%28%20She%20That%20Disputeth%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D8%AF%D9%84%D8%A9.mp3", 348930L, 2882424L),
+        59 to VerifiedSurahStream(59, "059%20-%20Al-Hashr%20%28%20The%20Gathering%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B4%D8%B1.mp3", 339370L, 2805913L),
+        60 to VerifiedSurahStream(60, "060%20-%20Al-Mumtahanah%20%28%20The%20Woman%20to%20be%20examined%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%AD%D9%86%D8%A9.mp3", 257839L, 2153726L),
+        61 to VerifiedSurahStream(61, "061%20-%20As-Saff%20%28%20The%20Row%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81.mp3", 151000L, 1298946L),
+        62 to VerifiedSurahStream(62, "062%20-%20Al-Jumu%27ah%20%28%20Friday%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9.mp3", 119550L, 1047342L),
+        63 to VerifiedSurahStream(63, "063%20-%20Al-Munafiqoon%20%28%20The%20Hypocrites%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D9%82%D9%88%D9%86.mp3", 147480L, 1270769L),
+        64 to VerifiedSurahStream(64, "064%20-%20At-Taghabun%20%28%20Mutual%20Loss%20%26%20Gain%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%BA%D8%A7%D8%A8%D9%86.mp3", 197920L, 1674309L),
+        65 to VerifiedSurahStream(65, "065%20-%20At-Talaq%20%28%20The%20Divorce%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D9%82.mp3", 230730L, 1936765L),
+        66 to VerifiedSurahStream(66, "066%20-%20At-Tahrim%20%28%20The%20Prohibition%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%8A%D9%85.mp3", 224750L, 1888921L),
+        67 to VerifiedSurahStream(67, "067%20-%20Al-Mulk%20%28%20Dominion%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83.mp3", 242220L, 2028706L),
+        68 to VerifiedSurahStream(68, "068%20-%20Al-Qalam%20%28%20The%20Pen%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%84%D9%85.mp3", 239790L, 2009271L),
+        69 to VerifiedSurahStream(69, "069%20-%20Al-Haaqqah%20%28%20The%20Inevitable%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%82%D8%A9.mp3", 206490L, 1742842L),
+        70 to VerifiedSurahStream(70, "070%20-%20Al-Ma%27arij%20%28The%20Ways%20of%20Ascent%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%AC.mp3", 171010L, 1459056L),
+        71 to VerifiedSurahStream(71, "071%20-%20Nooh%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%86%D9%88%D8%AD.mp3", 156570L, 1343426L),
+        72 to VerifiedSurahStream(72, "072%20-%20Al-Jinn%20%28%20The%20Jinn%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86.mp3", 198890L, 1682007L),
+        73 to VerifiedSurahStream(73, "073%20-%20Al-Muzzammil%20%28The%20One%20wrapped%20in%20Garments%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%85%D9%84.mp3", 149980L, 1290845L),
+        74 to VerifiedSurahStream(74, "074%20-%20Al-Muddaththir%20%28%20The%20One%20Enveloped%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%AB%D8%B1.mp3", 201260L, 1701060L),
+        75 to VerifiedSurahStream(75, "075%20-%20Al-Qiyamah%20%28%20The%20Resurrection%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D8%A9.mp3", 135670L, 1176305L),
+        76 to VerifiedSurahStream(76, "076%20-%20Al-Insan%20%28%20Man%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86.mp3", 185590L, 1575635L),
+        77 to VerifiedSurahStream(77, "077%20-%20Al-Mursalat%20%28%20Those%20sent%20forth%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%84%D8%A7%D8%AA.mp3", 134700L, 1168576L),
+        78 to VerifiedSurahStream(78, "078%20-%20An-Naba%27%20%28%20The%20Great%20News%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A8%D8%A3.mp3", 142960L, 1234598L),
+        79 to VerifiedSurahStream(79, "079%20-%20An-Nazi%27at%20%28%20Those%20who%20Pull%20Out%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B2%D8%B9%D8%A7%D8%AA.mp3", 154030L, 1323223L),
+        80 to VerifiedSurahStream(80, "080%20-%20Abasa%20%28%20He%20frowned%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B9%D8%A8%D8%B3.mp3", 115870L, 1017868L),
+        81 to VerifiedSurahStream(81, "081%20-%20At-Takwir%20%28%20The%20Overthrowing%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D8%B1.mp3", 97300L, 869312L),
+        82 to VerifiedSurahStream(82, "082%20-%20Al-Infitar%20%28%20The%20Cleaving%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%B7%D8%A7%D8%B1.mp3", 68900L, 642147L),
+        83 to VerifiedSurahStream(83, "083%20-%20Al-Mutaffifin%20%28Those%20Who%20Deal%20in%20Fraud%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%81%D9%81%D9%8A%D9%86.mp3", 128639L, 1120107L),
+        84 to VerifiedSurahStream(84, "084%20-%20Al-Inshiqaq%20%28The%20Splitting%20Asunder%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D8%B4%D9%82%D8%A7%D9%82.mp3", 97560L, 871413L),
+        85 to VerifiedSurahStream(85, "085%20-%20Al-Burooj%20%28%20The%20Big%20Stars%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D8%AC.mp3", 91860L, 825836L),
+        86 to VerifiedSurahStream(86, "086%20-%20At-Tariq%20%28%20The%20Night-Comer%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A7%D8%B1%D9%82.mp3", 59100L, 563777L),
+        87 to VerifiedSurahStream(87, "087%20-%20Al-A%27la%20%28%20The%20Most%20High%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89.mp3", 70180L, 652379L),
+        88 to VerifiedSurahStream(88, "088%20-%20Al-Ghashiya%20%28%20The%20Overwhelming%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%BA%D8%A7%D8%B4%D9%8A%D8%A9.mp3", 79140L, 724075L),
+        89 to VerifiedSurahStream(89, "089%20-%20Al-Fajr%20%28%20The%20Dawn%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1.mp3", 129710L, 1128631L),
+        90 to VerifiedSurahStream(90, "090%20-%20Al-Balad%20%28%20The%20City%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF.mp3", 65870L, 617887L),
+        91 to VerifiedSurahStream(91, "091%20-%20Ash-Shams%20%28%20The%20Sun%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3.mp3", 65349L, 613707L),
+        92 to VerifiedSurahStream(92, "092%20-%20Al-Layl%20%28%20The%20Night%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%84.mp3", 73080L, 675565L),
+        93 to VerifiedSurahStream(93, "093%20-%20Ad-Dhuha%20%28%20The%20Forenoon%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B6%D8%AD%D9%89.mp3", 47350L, 469729L),
+        94 to VerifiedSurahStream(94, "094%20-%20As-Sharh%20%28%20The%20Opening%20Forth%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%AD.mp3", 32150L, 348110L),
+        95 to VerifiedSurahStream(95, "095%20-%20At-Tin%20%28%20The%20Fig%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%D9%86.mp3", 29870L, 329907L),
+        96 to VerifiedSurahStream(96, "096%20-%20Al-%27alaq%20%28%20The%20Clot%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%82.mp3", 76890L, 706076L),
+        97 to VerifiedSurahStream(97, "097%20-%20Al-Qadr%20%28%20The%20Night%20of%20Decree%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D8%B1.mp3", 25540L, 295243L),
+        98 to VerifiedSurahStream(98, "098%20-%20Al-Bayyinah%20%28%20The%20Clear%20Evidence%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D9%86%D8%A9.mp3", 66240L, 620841L),
+        99 to VerifiedSurahStream(99, "099%20-%20Az-Zalzalah%20%28%20The%20Earthquake%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B2%D9%84%D8%B2%D9%84%D8%A9.mp3", 33870L, 361909L),
+        100 to VerifiedSurahStream(100, "100%20-%20Al-%27adiyat%20%28%20Those%20That%20Run%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA.mp3", 41240L, 420841L),
+        101 to VerifiedSurahStream(101, "101%20-%20Al-Qari%27ah%20%28%20The%20Striking%20Hour%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%B9%D8%A9.mp3", 36250L, 380930L),
+        102 to VerifiedSurahStream(102, "102%20-%20At-Takathur%20%28%20The%20piling%20Up%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D8%AB%D8%B1.mp3", 31810L, 345398L),
+        103 to VerifiedSurahStream(103, "103%20-%20Al-Asr%20%28%20The%20Time%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B5%D8%B1.mp3", 16890L, 226046L),
+        104 to VerifiedSurahStream(104, "104%20-%20Al-Humazah%20%28%20The%20Slanderer%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%87%D9%85%D8%B2%D8%A9.mp3", 31680L, 344349L),
+        105 to VerifiedSurahStream(105, "105%20-%20Al-Fil%20%28%20The%20Elephant%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D9%84.mp3", 22010L, 267014L),
+        106 to VerifiedSurahStream(106, "106%20-%20Quraish%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%82%D8%B1%D9%8A%D8%B4.mp3", 19950L, 250471L),
+        107 to VerifiedSurahStream(107, "107%20-%20Al-Ma%27un%20%28%20Small%20Kindnesses%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D8%B9%D9%88%D9%86.mp3", 26370L, 301930L),
+        108 to VerifiedSurahStream(108, "108%20-%20Al-Kauthor%20%28%20A%20River%20in%20Paradise%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%AB%D8%B1.mp3", 20440L, 254498L),
+        109 to VerifiedSurahStream(109, "109%20-%20Al-Kafiroon%20%28%20The%20Disbelievers%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%81%D8%B1%D9%88%D9%86.mp3", 36460L, 382604L),
+        110 to VerifiedSurahStream(110, "110%20-%20An-Nasr%20%28%20The%20Help%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1.mp3", 22400L, 270143L),
+        111 to VerifiedSurahStream(111, "111%20-%20Al-Masad%20%28%20The%20Palm%20Fibre%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AF.mp3", 22770L, 273083L),
+        112 to VerifiedSurahStream(112, "112%20-%20Al-Ikhlas%20%28%20Sincerity%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AE%D9%84%D8%A7%D8%B5.mp3", 19290L, 245284L),
+        113 to VerifiedSurahStream(113, "113%20-%20Al-Falaq%20%28%20The%20Daybreak%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D9%84%D9%82.mp3", 24440L, 286453L),
+        114 to VerifiedSurahStream(114, "114%20-%20An-Nas%20%28%20Mankind%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3.mp3", 27600L, 311726L)
+    )
+
+    fun urlFor(surahNumber: Int): String? {
+        val entry = streams[surahNumber] ?: return null
+        return BASE_DOWNLOAD_URL + entry.encodedFileName
+    }
+
+    fun durationMsFor(surahNumber: Int): Long = streams[surahNumber]?.durationMs ?: 0L
+}

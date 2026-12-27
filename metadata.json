@@ -1,0 +1,6 @@
+{
+  "name": "Tarjuma Studio",
+  "description": "Create serene 9:16 Islamic videos with complete Urdu Quran translation audio, Nastaliq captions, and licensed backgrounds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

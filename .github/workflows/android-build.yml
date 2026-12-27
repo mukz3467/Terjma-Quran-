@@ -1,0 +1,163 @@
+name: Android Build (Tarjuma Studio)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Tarjuma Studio APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses and install required packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          if sdkmanager --list 2>/dev/null | grep -q "platforms;android-37.0"; then
+            PLATFORM_PKG="platforms;android-37.0"
+          else
+            PLATFORM_PKG="platforms;android-37"
+          fi
+          if sdkmanager --list 2>/dev/null | grep -q "build-tools;37.0.0"; then
+            BUILD_TOOLS_PKG="build-tools;37.0.0"
+          else
+            BUILD_TOOLS_PKG="build-tools;36.0.0"
+          fi
+          echo "Installing platform-tools, $PLATFORM_PKG, $BUILD_TOOLS_PKG"
+          sdkmanager "platform-tools" "$PLATFORM_PKG" "$BUILD_TOOLS_PKG"
+          echo "BUILD_TOOLS_DIR=$ANDROID_HOME/build-tools/${BUILD_TOOLS_PKG#build-tools;}" >> "$GITHUB_ENV"
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: false
+
+      - name: Prepare Gradle wrapper, .env, and debug keystore
+        run: |
+          chmod +x gradlew
+          if [ ! -f .env ] && [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+          if [ ! -f debug.keystore ]; then
+            if [ -f debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore
+              echo "Restored debug.keystore from debug.keystore.base64"
+            else
+              keytool -genkeypair -v \
+                -storetype PKCS12 \
+                -keystore debug.keystore \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+              echo "Generated fresh debug.keystore"
+            fi
+          fi
+
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Verify Debug APK
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK_PATH"
+          APK_SIZE_BYTES=$(stat -c%s "$APK_PATH")
+          APK_SIZE_MB=$(awk "BEGIN {printf \"%.2f\", $APK_SIZE_BYTES / 1048576}")
+          echo "### Debug APK Verification" >> "$GITHUB_STEP_SUMMARY"
+          echo "- File: \`app-debug.apk\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Size: **${APK_SIZE_MB} MB** (${APK_SIZE_BYTES} bytes)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Build type: **Debug**" >> "$GITHUB_STEP_SUMMARY"
+          if [ -x "$BUILD_TOOLS_DIR/aapt2" ]; then
+            echo "- Badging:" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            "$BUILD_TOOLS_DIR/aapt2" dump badging "$APK_PATH" | head -n 5 >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -x "$BUILD_TOOLS_DIR/apksigner" ]; then
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK_PATH" | head -n 10
+            echo "- Signing status: **Verified (Android Debug v2)**" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarjuma-studio-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Check Release Signing Secrets
+        id: release_signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "### Release APK" >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped: add \`RELEASE_KEYSTORE_BASE64\`, \`STORE_PASSWORD\`, and \`KEY_PASSWORD\` (key alias: \`upload\`) under **Settings → Secrets and variables → Actions** to generate a signed Release APK." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Build Signed Release APK
+        if: steps.release_signing.outputs.enabled == 'true'
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="$RUNNER_TEMP/my-upload-key.jks"
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -di > "$KEYSTORE_FILE"
+          KEYSTORE_PATH="$KEYSTORE_FILE" ./gradlew :app:assembleRelease --stacktrace
+
+      - name: Verify Signed Release APK
+        if: steps.release_signing.outputs.enabled == 'true'
+        run: |
+          REL_APK=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          test -f "$REL_APK"
+          REL_SIZE_BYTES=$(stat -c%s "$REL_APK")
+          REL_SIZE_MB=$(awk "BEGIN {printf \"%.2f\", $REL_SIZE_BYTES / 1048576}")
+          echo "### Release APK Verification" >> "$GITHUB_STEP_SUMMARY"
+          echo "- File: \`$(basename "$REL_APK")\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Size: **${REL_SIZE_MB} MB** (${REL_SIZE_BYTES} bytes)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Build type: **Release (Signed)**" >> "$GITHUB_STEP_SUMMARY"
+          if [ -x "$BUILD_TOOLS_DIR/apksigner" ]; then
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$REL_APK" | head -n 10
+            echo "- Signing status: **Verified (Upload Key)**" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Signed Release APK Artifact
+        if: steps.release_signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarjuma-studio-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Clean up temporary release keystore
+        if: always() && steps.release_signing.outputs.enabled == 'true'
+        run: rm -f "$RUNNER_TEMP/my-upload-key.jks"

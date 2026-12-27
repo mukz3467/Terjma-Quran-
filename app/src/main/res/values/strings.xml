@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Tarjuma Studio</string>
+    <string name="app_name_urdu">ترجمہ اسٹوڈیو</string>
+    <string name="audio_translation_attribution">Translation: Maulana Fateh Muhammad Jalandhari</string>
+    <string name="audio_narrator_attribution">Urdu Voice-over: Shamshad Ali Khan</string>
+    <string name="audio_language_badge">Urdu Only • No Arabic Recitation</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_backgrounds">Visuals</string>
+    <string name="nav_captions">Captions</string>
+    <string name="nav_editor">Studio</string>
+    <string name="nav_exports">Exports</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_previous_surah">Previous Surah</string>
+    <string name="cd_next_surah">Next Surah</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_search">Search Surahs</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_import_audio">Import legally obtained audio file</string>
+    <string name="cd_share_video">Share video</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_edit_caption">Edit caption</string>
+    <string name="cd_split_caption">Split caption line</string>
+    <string name="cd_background_preview">Background visual preview</string>
+    <string name="cd_video_preview">9:16 video preview canvas</string>
+    <string name="notification_channel_playback">Urdu Quran Audio Playback</string>
+    <string name="notification_channel_playback_desc">Controls for background Urdu Quran translation playback</string>
+    <string name="notification_channel_export">Video Rendering</string>
+    <string name="notification_channel_export_desc">Progress updates while rendering vertical MP4 videos</string>
+</resources>
